@@ -2,6 +2,7 @@ import re
 import pandas as pd
 import numpy as np
 
+
 # Load sentiment words from files
 def load_sentiment_words():
     positive = {}
@@ -27,8 +28,8 @@ def load_sentiment_words():
 # Clean text using Regex
 def clean_text(text):
     text = text.lower()
-    text = re.sub(r"[^a-z\s]", " ", text)   # remove punctuation, numbers, symbols
-    text = re.sub(r"\s+", " ", text).strip()  # remove extra spaces
+    text = re.sub(r"[^a-z\s]", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
     return text
 
 
@@ -36,31 +37,39 @@ def clean_text(text):
 def analyze_reviews(raw_text):
     positive, negative = load_sentiment_words()
 
-    # Split into reviews (one per line)
-    reviews = [r.strip() for r in raw_text.split("\n") if r.strip()]
+    # Split by newline OR sentence-ending punctuation
+    raw_reviews = re.split(r"[\n.!?]+", raw_text)
+    reviews = [r.strip() for r in raw_reviews if r.strip()]
+
+    if not reviews:
+        return {
+            "total_reviews": 0,
+            "positive_pct": 0,
+            "negative_pct": 0,
+            "neutral_pct": 0,
+            "top_good": [],
+            "top_bad": [],
+        }
 
     cleaned_reviews = [clean_text(r) for r in reviews]
 
-    # DataFrame with cleaned text
     df = pd.DataFrame({"review": cleaned_reviews})
 
-    # Calculate sentiment score per review
-    scores = []
+    # Weighted positive and negative scores per review
+    pos_scores = []
+    neg_scores = []
     for review in df["review"]:
         words = review.split()
-        score = 0
-        for w in words:
-            if w in positive:
-                score += positive[w]
-            if w in negative:
-                score += negative[w]
-        scores.append(score)
+        pos_total = sum(positive.get(w, 0) for w in words)
+        neg_total = sum(abs(negative.get(w, 0)) for w in words)
+        pos_scores.append(pos_total)
+        neg_scores.append(neg_total)
 
-    df["score"] = scores
+    df["pos_score"] = pos_scores
+    df["neg_score"] = neg_scores
 
-    # Classify
-    df["sentiment"] = np.where(df["score"] > 0, "Positive",
-                        np.where(df["score"] < 0, "Negative", "Neutral"))
+    df["sentiment"] = np.where(df["pos_score"] > df["neg_score"], "Positive",
+                        np.where(df["neg_score"] > df["pos_score"], "Negative", "Neutral"))
 
     total = len(df)
     positive_pct = round((df["sentiment"] == "Positive").sum() / total * 100)
@@ -71,7 +80,6 @@ def analyze_reviews(raw_text):
     all_words = " ".join(df["review"]).split()
     word_counts = pd.Series(all_words).value_counts()
 
-    # Positive and negative top words
     pos_words = {w: c for w, c in word_counts.items() if w in positive}
     neg_words = {w: c for w, c in word_counts.items() if w in negative}
 

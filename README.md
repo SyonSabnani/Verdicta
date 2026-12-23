@@ -8,13 +8,11 @@ A web application that analyzes product reviews and gives you the reality behind
 - Takes raw product reviews as input (one review per line)
 - Cleans messy text using Regex (removes punctuation, extra spaces, noise)
 - Analyzes sentiment and word frequency with Pandas + NumPy
-- Uses a C++ module for fast sorting/ranking of word frequencies
 - Displays a clean dashboard with positive/negative breakdown and top issues
 
 ## Tech Stack
 - **Backend:** Python, Flask
 - **Data Processing:** Pandas, NumPy, Regex
-- **Performance:** C++ (sorting/ranking module)
 - **Frontend:** HTML, CSS, Vanilla JavaScript
 - **Deployment:** Render
 
@@ -37,7 +35,7 @@ Day 3: Backend Processing
 Regex text cleaning pipeline, Pandas DataFrame structure, NumPy sentiment scoring.
 
 Day 4: API & Integration
-Flask /analyze route, frontend fetch + result display, C++ module for sorting word frequencies.
+Flask /analyze route, frontend fetch + result display.
 
 Day 5: Polish, Testing & Deploy
 Mobile responsiveness, edge case testing, Render deployment, final README update, LinkedIn post.

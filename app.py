@@ -9,14 +9,20 @@ def home():
 
 @app.route("/analyze", methods=["POST"])
 def analyze():
-    data = request.get_json()
-    text = data.get("reviews", "")
-    
-    if not text.strip():
-        return jsonify({"error": "No reviews provided"}), 400
+    try:
+        data = request.get_json()
+        if not data or "reviews" not in data:
+            return jsonify({"error": "Invalid request"}), 400
 
-    result = analyze_reviews(text)
-    return jsonify(result)
+        text = data.get("reviews", "")
+        if not text.strip():
+            return jsonify({"error": "No reviews provided"}), 400
+
+        result = analyze_reviews(text)
+        return jsonify(result)
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 if __name__ == "__main__":
     app.run(debug=True)
