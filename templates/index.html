@@ -7,11 +7,15 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="container">
+       <div class="container">
         <h1>Verdicta</h1>
         <p class="subtitle">Paste your reviews. Get the verdict.</p>
 
-        <div class="card"></div>
+        <div class="card">
+            <textarea id="review-input" placeholder="Paste your reviews here and see the analyzed reality of your product..."></textarea>
+            <button id="analyze-btn">Analyze Reviews</button>
+            <div id="result-area" class="hidden"></div>
+        </div>
     </div>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
