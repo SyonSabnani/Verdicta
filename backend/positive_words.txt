@@ -87,3 +87,13 @@ intriguing,1
 textured,1
 sweeping,1
 meticulous,1
+cool,1
+fun,1
+decent,1
+fresh,1
+stylish,1
+impressive,1
+lovely,1
+fine,1
+works,1
+aesthetic,2

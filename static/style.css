@@ -61,7 +61,7 @@ textarea::placeholder {
 }
 
 textarea:focus {
-    border-color:  #0ea32e;
+    border-color: #0ea32e;
 }
 
 button {
@@ -71,7 +71,7 @@ button {
     font-size: 1.05rem;
     font-weight: 700;
     font-family: inherit;
-    background:  #0ea32e;
+    background: #0ea32e;
     color: #ffffff;
     border: none;
     border-radius: 10px;
@@ -146,11 +146,18 @@ button:active {
 }
 
 .list-box:first-child h3 {
-    color: #34d399;  /* emerald green */
+    color: #34d399;
 }
 
 .list-box:last-child h3 {
-    color: #f87171; /* Bright coral red */
+    color: #f87171;
+}
+
+.list-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
 
 .list-box li {
     display: flex;
@@ -162,7 +169,6 @@ button:active {
     font-style: italic;
 }
 
-
 .list-box li:last-child {
     border-bottom: none;
 }
@@ -170,4 +176,49 @@ button:active {
 .list-box li span {
     color: rgba(255, 255, 255, 0.5);
     font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 30px 15px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+        margin-bottom: 25px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    textarea {
+        height: 130px;
+        font-size: 0.95rem;
+    }
+
+    button {
+        font-size: 1rem;
+        padding: 13px;
+    }
+
+    .result-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-value {
+        font-size: 1.4rem;
+    }
+
+    .lists-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .list-box {
+        padding: 14px;
+    }
 }

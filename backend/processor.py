@@ -52,29 +52,33 @@ def analyze_reviews(raw_text):
         }
 
     cleaned_reviews = [clean_text(r) for r in reviews]
-
     df = pd.DataFrame({"review": cleaned_reviews})
 
-    # Weighted positive and negative scores per review
-    pos_scores = []
-    neg_scores = []
+    # Count positive, negative, and neutral words across all reviews
+    total_pos_weight = 0
+    total_neg_weight = 0
+    total_neutral_words = 0
+
     for review in df["review"]:
         words = review.split()
-        pos_total = sum(positive.get(w, 0) for w in words)
-        neg_total = sum(abs(negative.get(w, 0)) for w in words)
-        pos_scores.append(pos_total)
-        neg_scores.append(neg_total)
+        for w in words:
+            if w in positive:
+                total_pos_weight += positive[w]
+            elif w in negative:
+                total_neg_weight += abs(negative[w])
+            else:
+                total_neutral_words += 1
 
-    df["pos_score"] = pos_scores
-    df["neg_score"] = neg_scores
+    total_weight = total_pos_weight + total_neg_weight + total_neutral_words
 
-    df["sentiment"] = np.where(df["pos_score"] > df["neg_score"], "Positive",
-                        np.where(df["neg_score"] > df["pos_score"], "Negative", "Neutral"))
+    if total_weight == 0:
+        positive_pct = negative_pct = neutral_pct = 0
+    else:
+        positive_pct = round(total_pos_weight / total_weight * 100)
+        negative_pct = round(total_neg_weight / total_weight * 100)
+        neutral_pct = 100 - positive_pct - negative_pct
 
-    total = len(df)
-    positive_pct = round((df["sentiment"] == "Positive").sum() / total * 100)
-    negative_pct = round((df["sentiment"] == "Negative").sum() / total * 100)
-    neutral_pct = round((df["sentiment"] == "Neutral").sum() / total * 100)
+    total_reviews = len(df)
 
     # Word frequency
     all_words = " ".join(df["review"]).split()
@@ -87,7 +91,7 @@ def analyze_reviews(raw_text):
     top_bad = sorted(neg_words.items(), key=lambda x: x[1], reverse=True)[:5]
 
     return {
-        "total_reviews": total,
+        "total_reviews": total_reviews,
         "positive_pct": int(positive_pct),
         "negative_pct": int(negative_pct),
         "neutral_pct": int(neutral_pct),
